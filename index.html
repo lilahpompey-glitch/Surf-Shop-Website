@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>On the Beach Surf Shop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:  #111111;
+      --ink:    #1a1a1a;
+      --neon:   #d4ff00;
+      --coral:  #ff4d2e;
+      --ocean:  #1a6b8a;
+      --teal:   #2a9d8f;
+      --sky:    #a8d8ea;
+      --sand:   #f0e2c4;
+      --white:  #f7f3ec;
+      --mid:    #444;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 64px;
+      background: var(--black);
+      border-bottom: 2px solid var(--neon);
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.55rem;
+      color: var(--white);
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+
+    .nav-logo span { color: var(--neon); }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(247,243,236,0.6);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--neon); }
+
+    .nav-cart {
+      background: var(--neon);
+      color: var(--black);
+      padding: 9px 20px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .nav-cart:hover { opacity: 0.85; transform: scale(1.03); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--black);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 100px 60px 60px;
+      gap: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* subtle grain texture */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: 0.4;
+    }
+
+    .hero-left { position: relative; z-index: 1; }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(212,255,0,0.12);
+      border: 1px solid rgba(212,255,0,0.3);
+      color: var(--neon);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 7px 16px;
+      border-radius: 3px;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 8vw, 7.5rem);
+      color: var(--white);
+      line-height: 0.95;
+      letter-spacing: 2px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 .stroke {
+      -webkit-text-stroke: 2px var(--neon);
+      color: transparent;
+    }
+
+    .hero h1 .fill { color: var(--neon); }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: rgba(247,243,236,0.5);
+      max-width: 420px;
+      line-height: 1.7;
+      margin-bottom: 40px;
+      font-weight: 400;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--neon);
+      color: var(--black);
+      padding: 15px 32px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212,255,0,0.3); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      padding: 15px 32px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: 2px solid rgba(247,243,236,0.25);
+      text-decoration: none;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+
+    .btn-outline:hover { border-color: var(--white); transform: translateY(-2px); }
+
+    .hero-stats {
+      display: flex;
+      gap: 36px;
+      margin-top: 56px;
+      padding-top: 36px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      flex-wrap: wrap;
+    }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.4rem;
+      color: var(--neon);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: rgba(247,243,236,0.4);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* hero right — big sticker graphic */
+    .hero-right {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 560px;
+    }
+
+    .hero-board {
+      font-size: 11rem;
+      filter: drop-shadow(0 0 60px rgba(42,157,143,0.4));
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-18px) rotate(2deg); }
+    }
+
+    .sticker {
+      position: absolute;
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 1px;
+      border-radius: 6px;
+    }
+
+    .sticker-1 {
+      top: 60px; right: 20px;
+      background: var(--coral);
+      color: white;
+      padding: 10px 16px;
+      font-size: 1rem;
+      transform: rotate(6deg);
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.4);
+    }
+
+    .sticker-2 {
+      bottom: 80px; left: 10px;
+      background: var(--neon);
+      color: var(--black);
+      padding: 10px 16px;
+      font-size: 1rem;
+      transform: rotate(-4deg);
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.4);
+    }
+
+    .sticker-3 {
+      top: 200px; left: -20px;
+      background: var(--ocean);
+      color: white;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      transform: rotate(-8deg);
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.4);
+    }
+
+    .skate-ring {
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      border: 2px dashed rgba(212,255,0,0.2);
+      animation: spin 18s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      background: var(--neon);
+      padding: 12px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-inner {
+      display: inline-block;
+      animation: marquee 18s linear infinite;
+    }
+
+    .marquee-inner span {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--black);
+      padding: 0 28px;
+    }
+
+    .marquee-inner span::after { content: ' ✦ '; opacity: 0.4; }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── SHARED SECTION ── */
+    section { padding: 100px 60px; }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--ocean);
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      font-weight: 400;
+      letter-spacing: 2px;
+      color: var(--black);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    /* ── CATEGORIES STRIP ── */
+    .categories {
+      background: var(--ink);
+      padding: 56px 60px;
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .categories::-webkit-scrollbar { display: none; }
+
+    .cat-pill {
+      flex-shrink: 0;
+      padding: 12px 28px;
+      border: 1.5px solid rgba(255,255,255,0.15);
+      border-radius: 40px;
+      color: rgba(247,243,236,0.65);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .cat-pill:hover, .cat-pill.active {
+      background: var(--neon);
+      border-color: var(--neon);
+      color: var(--black);
+    }
+
+    /* ── PRODUCTS ── */
+    .products { background: var(--white); }
+
+    .products-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 52px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .products-header p {
+      color: var(--mid);
+      max-width: 360px;
+      line-height: 1.6;
+      font-size: 0.92rem;
+    }
+
+    .products-header .section-title { margin-bottom: 8px; }
+
+    .view-all {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--black);
+      text-decoration: none;
+      border-bottom: 2px solid var(--neon);
+      padding-bottom: 2px;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+
+    .view-all:hover { color: var(--coral); border-color: var(--coral); }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      border-radius: 12px;
+      overflow: hidden;
+      background: white;
+      border: 1.5px solid rgba(0,0,0,0.07);
+      transition: transform 0.25s, box-shadow 0.25s;
+      cursor: pointer;
+    }
+
+    .product-card:hover { transform: translateY(-5px) rotate(-0.5deg); box-shadow: 6px 6px 0 var(--neon); border-color: var(--neon); }
+
+    .product-img {
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      position: relative;
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 12px; left: 12px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 3px;
+      box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+    }
+
+    .badge-new { background: var(--neon); color: var(--black); }
+    .badge-hot { background: var(--coral); color: white; }
+    .badge-sale { background: var(--ocean); color: white; }
+
+    .product-info { padding: 18px; }
+
+    .product-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 4px;
+    }
+
+    .product-desc {
+      font-size: 0.8rem;
+      color: #999;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .product-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+      color: var(--black);
+    }
+
+    .add-btn {
+      background: var(--black);
+      color: var(--neon);
+      border: none;
+      border-radius: 4px;
+      padding: 8px 16px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .add-btn:hover { background: var(--coral); color: white; }
+
+    /* ── ABOUT ── */
+    .about {
+      background: var(--ink);
+      color: white;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about .section-tag { color: var(--neon); }
+
+    .about .section-title { color: var(--white); }
+
+    .about > div:first-child p {
+      color: rgba(247,243,236,0.55);
+      line-height: 1.8;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 36px;
+    }
+
+    .feature {
+      background: rgba(255,255,255,0.04);
+      border-radius: 10px;
+      padding: 20px;
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: border-color 0.2s;
+    }
+
+    .feature:hover { border-color: var(--neon); }
+
+    .feature-icon { font-size: 1.6rem; margin-bottom: 10px; }
+
+    .feature h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .feature p {
+      font-size: 0.78rem;
+      color: rgba(247,243,236,0.4);
+      line-height: 1.5;
+    }
+
+    /* about visual — skate-style */
+    .about-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-box {
+      width: 360px;
+      height: 360px;
+      border: 2px solid rgba(212,255,0,0.2);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9rem;
+      position: relative;
+      background: rgba(212,255,0,0.03);
+    }
+
+    .about-box::before {
+      content: '';
+      position: absolute;
+      inset: 14px;
+      border: 1px dashed rgba(212,255,0,0.15);
+      border-radius: 10px;
+    }
+
+    .about-sticker {
+      position: absolute;
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 1px;
+      border-radius: 6px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.5);
+    }
+
+    .about-sticker:nth-child(2) {
+      top: 10px; right: -20px;
+      background: var(--coral);
+      color: white;
+      transform: rotate(5deg);
+    }
+
+    .about-sticker:nth-child(3) {
+      bottom: 30px; left: -24px;
+      background: var(--neon);
+      color: var(--black);
+      transform: rotate(-6deg);
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { background: var(--sand); }
+
+    .testimonials-header { text-align: center; margin-bottom: 56px; }
+    .testimonials-header .section-tag { color: var(--ocean); }
+    .testimonials-header p { color: var(--mid); font-size: 0.92rem; margin-top: 8px; }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .review-card {
+      background: white;
+      border-radius: 12px;
+      padding: 26px;
+      border: 1.5px solid rgba(0,0,0,0.06);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+
+    .review-card:hover { transform: translateY(-4px); box-shadow: 5px 5px 0 var(--neon); border-color: var(--neon); }
+
+    .stars { color: #f4a261; font-size: 0.9rem; margin-bottom: 14px; }
+
+    .review-text {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .reviewer { display: flex; align-items: center; gap: 12px; }
+
+    .reviewer-avatar {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .reviewer-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--black);
+    }
+
+    .reviewer-location { font-size: 0.76rem; color: #bbb; }
+
+    /* ── NEWSLETTER ── */
+    .newsletter {
+      background: var(--black);
+      text-align: center;
+      padding: 100px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .newsletter::before {
+      content: 'OTB';
+      position: absolute;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22rem;
+      color: rgba(212,255,0,0.03);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      letter-spacing: 10px;
+    }
+
+    .newsletter .section-tag { color: var(--neon); }
+    .newsletter .section-title { color: var(--white); margin-bottom: 12px; }
+    .newsletter > p { color: rgba(247,243,236,0.45); margin-bottom: 36px; font-size: 0.92rem; position: relative; }
+
+    .email-form {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      max-width: 460px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .email-form input {
+      flex: 1;
+      min-width: 220px;
+      padding: 14px 20px;
+      border: 1.5px solid rgba(212,255,0,0.3);
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      background: rgba(255,255,255,0.06);
+      color: var(--white);
+      transition: border-color 0.2s;
+    }
+
+    .email-form input::placeholder { color: rgba(247,243,236,0.3); }
+    .email-form input:focus { border-color: var(--neon); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0a0a0a;
+      color: rgba(247,243,236,0.45);
+      padding: 64px 60px 32px;
+      border-top: 2px solid var(--neon);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      color: var(--white);
+      letter-spacing: 2px;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .footer-logo span { color: var(--neon); }
+
+    .footer-brand p {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      max-width: 230px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .social-btn {
+      width: 34px; height: 34px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .social-btn:hover { background: var(--neon); }
+
+    .footer-col h5 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 2.5px;
+      color: var(--white);
+      margin-bottom: 18px;
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+
+    .footer-col ul li a {
+      color: rgba(247,243,236,0.4);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover { color: var(--neon); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.8rem;
+    }
+
+    .footer-bottom span { color: var(--neon); }
+
+    @media (max-width: 960px) {
+      nav { padding: 0 24px; }
+      section { padding: 72px 24px; }
+      .hero { grid-template-columns: 1fr; padding-top: 100px; }
+      .hero-right { display: none; }
+      .about { grid-template-columns: 1fr; gap: 40px; }
+      .about-visual { display: none; }
+      .categories { padding: 40px 24px; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .footer-top { grid-template-columns: 1fr; }
+      .newsletter { padding: 72px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">On the <span>Beach</span></div>
+    <ul class="nav-links">
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-cart">🛒 Bag (0)</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-left">
+      <div class="hero-tag">🤙 Est. 2019 · Monterey, CA</div>
+      <h1>
+        SURF.<br>
+        <span class="stroke">SKATE.</span><br>
+        <span class="fill">REPEAT.</span>
+      </h1>
+      <p class="hero-sub">Boards, gear, and threads for people who live between the pavement and the sea. No rules. Just ride.</p>
+      <div class="hero-buttons">
+        <a href="#shop" class="btn-primary">Shop the Drop</a>
+        <a href="#about" class="btn-outline">Our Story</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">800+</div>
+          <div class="stat-label">Boards Out There</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">15K+</div>
+          <div class="stat-label">Riders & Shredders</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">4.9★</div>
+          <div class="stat-label">Avg Rating</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="skate-ring"></div>
+      <div class="hero-board">🏄‍♂️</div>
+      <div class="sticker sticker-1">New Drop 🔥</div>
+      <div class="sticker sticker-2">Skate · Surf · Shred</div>
+      <div class="sticker sticker-3">📍 Monterey, CA</div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-inner">
+      <span>Free Shipping Over $75</span><span>New Season Drop</span><span>Skate Decks In Stock</span><span>Surf Rentals Available</span><span>Board Wax & Fins</span><span>Local Pickup Monterey</span><span>Skate Or Surf — Why Not Both</span>
+      <span>Free Shipping Over $75</span><span>New Season Drop</span><span>Skate Decks In Stock</span><span>Surf Rentals Available</span><span>Board Wax & Fins</span><span>Local Pickup Monterey</span><span>Skate Or Surf — Why Not Both</span>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <div class="categories">
+    <div class="cat-pill active">All</div>
+    <div class="cat-pill">Surfboards</div>
+    <div class="cat-pill">Skate Decks</div>
+    <div class="cat-pill">Wetsuits</div>
+    <div class="cat-pill">Apparel</div>
+    <div class="cat-pill">Accessories</div>
+    <div class="cat-pill">Footwear</div>
+    <div class="cat-pill">Sale 🔥</div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <section class="products" id="shop">
+    <div class="products-header">
+      <div>
+        <span class="section-tag">// The Drop</span>
+        <h2 class="section-title">Fresh Off<br>The Shore</h2>
+        <p>Surf & skate gear tested by our crew on the water and on the concrete. If we wouldn't ride it, we don't sell it.</p>
+      </div>
+      <a href="#" class="view-all">View All →</a>
+    </div>
+
+    <div class="products-grid">
+
+      <div class="product-card">
+        <div class="product-img" style="background: linear-gradient(135deg, #1a2a3a, #1a6b8a);">
+          🏄
+          <div class="product-badge badge-new">New</div>
+        </div>
+        <div class="product-info">
+          <div class="product-name">The Venice Longboard</div>
+          <div class="product-desc">9'2" single fin. Built for long rides and good times.</div>
+          <div class="product-footer">
+            <span class="product-price">$749</span>
+            <button class="add-btn">Add to Bag</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img" style="background: linear-gradient(135deg, #2a1a0a, #5a3010);">
+          🛹
+          <div class="product-badge badge-hot">Hot</div>
+        </div>
+        <div class="product-info">
+          <div class="product-name">OTB Skate Deck 8.25"</div>
+          <div class="product-desc">7-ply Canadian maple. Graphic by local Venice artist.</div>
+          <div class="product-footer">
+            <span class="product-price">$89</span>
+            <button class="add-btn">Add to Bag</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img" style="background: linear-gradient(135deg, #0a2a1a, #2a9d8f);">
+          🥽
+          <div class="product-badge badge-sale">Sale</div>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Reef Diver Wetsuit</div>
+          <div class="product-desc">4/3mm neoprene. Stays warm in cold water.</div>
+          <div class="product-footer">
+            <span class="product-price">$320</span>
+            <button class="add-btn">Add to Bag</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img" style="background: linear-gradient(135deg, #1a1a1a, #333);">
+          👟
+          <div class="product-badge badge-new">New</div>
+        </div>
+        <div class="product-info">
+          <div class="product-name">OTB Skate Shoe Lo</div>
+          <div class="product-desc">Suede toe cap, vulcanized sole. Board feel all day.</div>
+          <div class="product-footer">
+            <span class="product-price">$95</span>
+            <button class="add-btn">Add to Bag</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img" style="background: linear-gradient(135deg, #2a2a1a, #4a4a10);">
+          🧢
+        </div>
+        <div class="product-info">
+          <div class="product-name">OTB 5-Panel Cap</div>
+          <div class="product-desc">Washed cotton. Embroidered wave logo. One size.</div>
+          <div class="product-footer">
+            <span class="product-price">$38</span>
+            <button class="add-btn">Add to Bag</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img" style="background: linear-gradient(135deg, #1a1a2a, #2a3a6a);">
+          🏄‍♀️
+          <div class="product-badge badge-hot">Hot</div>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Shortboard Thruster 6'4"</div>
+          <div class="product-desc">High performance tri-fin for serious turns.</div>
+          <div class="product-footer">
+            <span class="product-price">$595</span>
+            <button class="add-btn">Add to Bag</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div>
+      <span class="section-tag">// Our Story</span>
+      <h2 class="section-title">Built On<br>The Beach</h2>
+      <p>On the Beach started in 2019 when a group of surfers and skaters got sick of choosing between two worlds. Venice Beach runs on both — so we built a shop that does too.</p>
+      <p>Everything we carry gets tested on the water or the pavement first. Rider tested, street approved, beach built.</p>
+
+      <div class="about-features">
+        <div class="feature">
+          <div class="feature-icon">🌊</div>
+          <h4>Rider Tested</h4>
+          <p>Surf & skate gear tested before it hits shelves</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🛹</div>
+          <h4>Skate Roots</h4>
+          <p>Deep in the Venice skate & surf scene since day one</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">♻️</div>
+          <h4>Eco First</h4>
+          <p>Sustainable materials & reef-safe products only</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">📦</div>
+          <h4>Fast Ship</h4>
+          <p>Free 2-day shipping on orders $75+</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-visual">
+      <div class="about-box">🤙</div>
+      <div class="about-sticker">⭐ 4.9 Rated</div>
+      <div class="about-sticker">📍 Venice, CA</div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="reviews">
+    <div class="testimonials-header">
+      <span class="section-tag">// Reviews</span>
+      <h2 class="section-title">The Crew Says</h2>
+      <p>From the lineup to the skatepark — hear it from the people.</p>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Got the longboard and the skate deck on the same order. Both are legit. These guys actually know what they're talking about — rare for a surf shop."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:#d4ff00">🤙</div>
+          <div>
+            <div class="reviewer-name">Jake M.</div>
+            <div class="reviewer-location">Venice Beach, CA</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"The wetsuit is incredible — warm enough for NorCal, fits perfectly. And I love that they carry skate shoes too. One-stop shop for real."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:#a8d8ea">🌊</div>
+          <div>
+            <div class="reviewer-name">Sadie K.</div>
+            <div class="reviewer-location">Santa Cruz, CA</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"OTB cap is the most worn thing I own. Ordered 3 more as gifts. The skate/surf crossover energy is exactly the vibe Venice needs. Don't change anything."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:#ff4d2e">🛹</div>
+          <div>
+            <div class="reviewer-name">Marco T.</div>
+            <div class="reviewer-location">Encinitas, CA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter" id="contact">
+    <span class="section-tag">// Stay Tuned</span>
+    <h2 class="section-title">New Drops.<br>No Spam.</h2>
+    <p>Get early access to new gear, local events, and swell alerts. Surfers and skaters welcome.</p>
+    <form class="email-form" onsubmit="return false;">
+      <input type="email" placeholder="your@email.com" />
+      <button class="btn-primary" type="submit">Drop In</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="footer-logo">On the <span>Beach</span></span>
+        <p>Venice Beach's surf & skate shop. We live between the waves and the concrete.</p>
+        <div class="footer-socials">
+          <a class="social-btn" href="#">📸</a>
+          <a class="social-btn" href="#">🎵</a>
+          <a class="social-btn" href="#">🐦</a>
+          <a class="social-btn" href="#">▶️</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Shop</h5>
+        <ul>
+          <li><a href="#">Surfboards</a></li>
+          <li><a href="#">Skate Decks</a></li>
+          <li><a href="#">Wetsuits</a></li>
+          <li><a href="#">Apparel</a></li>
+          <li><a href="#">Sale 🔥</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Surf Lessons</a></li>
+          <li><a href="#">Skate Events</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Help</h5>
+        <ul>
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">Board Finder</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 On the Beach Surf Shop. Made with <span>♥</span> in Venice, CA.</p>
+      <p>Privacy · Terms</p>
+    </div>
+  </footer>
+
+</body>
+</html>
